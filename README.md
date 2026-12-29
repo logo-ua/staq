@@ -29,6 +29,7 @@ If the browser refuses to keep an `.exe` file, take [the same installer in a ZIP
 - **Clean Downloads.** What has been lying there for over a month can go to the Recycle Bin by itself. STAQ asks first.
 - **The same name twice.** When a file is already there, both are shown side by side with their size and date: replace, skip or keep both.
 - **In the menu of Explorer.** Right-click an archive for “Extract here”, a folder for “Open in STAQ”.
+- **Open source.** The code is published under the MIT License.
 
 ## What goes online
 
@@ -105,3 +106,7 @@ Some checks take archives made by other programs. `core/tests/samples.sh <folder
 ### Third-party parts
 
 Their licences are gathered in [`src-tauri/windows/licenses.txt`](src-tauri/windows/licenses.txt): 7-Zip (LGPL, parts under BSD, the unRAR restriction), PDF.js, Tauri and other Rust libraries, the fonts Exo 2 and Rubik, Phosphor icons, Svelte.
+
+### Licence
+
+The code of STAQ is under the [MIT License](LICENSE): you may use it, change it and pass it on, as long as that text stays with it. Third-party parts keep their own licences, listed above.
