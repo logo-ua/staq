@@ -1,0 +1,475 @@
+/* The look of the whole family. Its colours come from themes/<name>.css. */
+@font-face {
+  font-family: 'Exo 2 Variable';
+  font-display: block;
+  font-weight: 100 900;
+  src: url('./fonts/exo-2-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Exo 2 Variable';
+  font-display: block;
+  font-weight: 100 900;
+  src: url('./fonts/exo-2-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+100-130, U+132-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B,
+    U+22A-22D, U+230-233, U+237, U+259, U+2BB-2BC, U+2C7-2CC, U+2DD, U+1E80-1E85, U+1E9E, U+20AC, U+20B4, U+2116;
+}
+@font-face {
+  font-family: 'Exo 2 Variable';
+  font-display: block;
+  font-weight: 100 900;
+  src: url('./fonts/exo-2-cyrillic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+/* Exo 2 has no Hebrew; these letters have the same squared bowls. The weights are named
+   as above, or the browser would take it for another face and not mix the two. */
+@font-face {
+  font-family: 'Exo 2 Variable';
+  font-display: block;
+  font-weight: 100 900;
+  src: url('./fonts/rubik-hebrew-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+307-308, U+590-5FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+:root {
+  --font: 'Exo 2 Variable', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+
+  /* where a line of text goes: everything that has a beginning and an end follows it */
+  --flow: 90deg;
+  --way: 1;
+  --start: 0%;
+  /* the lean of slanted things, that of the instrument panel */
+  --lean: -22.8deg;
+
+  /* light along a line, from its dark end to its bright one */
+  --beam: linear-gradient(var(--flow), var(--sig-0), var(--sig-2));
+  --beam-hot: linear-gradient(var(--flow), var(--sig-0), var(--sig-1) 30%, var(--sig-2) 72%, var(--sig-3));
+  /* the main button: two facets of flat colour */
+  --facet-go: linear-gradient(calc(90deg + 41deg * var(--way)), var(--go) 62%, var(--go-deep) calc(62% + 0.7px));
+  --line: color-mix(in srgb, var(--line-solid) 62%, transparent);
+  /* a line that goes out at both ends */
+  --fading: linear-gradient(90deg, transparent, var(--line-solid) 12%, var(--line-solid) 88%, transparent);
+  --fill: color-mix(in srgb, var(--facet-4) 52%, transparent);
+  --fill-high: color-mix(in srgb, var(--rim) 78%, transparent);
+  --hover: color-mix(in srgb, var(--facet-4) 34%, transparent);
+  /* what is chosen is lit from the left */
+  --lit: linear-gradient(var(--flow), color-mix(in srgb, var(--sig-0) 40%, transparent), color-mix(in srgb, var(--sig-0) 13%, transparent) 62%, color-mix(in srgb, var(--sig-0) 7%, transparent));
+  --wash: color-mix(in srgb, var(--sig-0) 24%, transparent);
+  --glow: color-mix(in srgb, var(--sig-1) 55%, transparent);
+  --danger: #ff6a5e;
+  --danger-deep: #d93a2e;
+  --danger-wash: rgb(255 85 72 / 0.15);
+  --warn: #ffb42e;
+  --ok: #93e05c;
+  --scrim: color-mix(in srgb, var(--void) 76%, transparent);
+  --shade: 0 14px 44px rgb(0 0 0 / 0.62);
+  --spring: cubic-bezier(0.22, 0.8, 0.2, 1);
+  /* large facets that meet in one point */
+  --facets: conic-gradient(
+    from 24deg at 64% 44%,
+    var(--facet-1) 0 46deg,
+    color-mix(in srgb, var(--facet-1) 60%, var(--void)) 46deg 96deg,
+    var(--facet-2) 96deg 142deg,
+    var(--facet-3) 142deg 198deg,
+    var(--facet-2) 198deg 250deg,
+    var(--facet-3) 250deg 292deg,
+    var(--facet-2) 292deg 326deg,
+    var(--facet-1) 326deg 360deg
+  );
+  color-scheme: dark;
+}
+/* Hebrew is read from the right, and the whole window turns with it. */
+:root[dir='rtl'] {
+  --flow: -90deg;
+  --way: -1;
+  --start: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+body {
+  overflow: hidden;
+  background: var(--void);
+  color: var(--ink);
+  font: 400 14px/1.38 var(--font);
+  letter-spacing: 0.004em;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  cursor: default;
+}
+p,
+h1,
+h2,
+h3,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+ul {
+  list-style: none;
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 1.5px solid var(--sig-2);
+  outline-offset: 2px;
+}
+.num {
+  font-feature-settings: 'tnum';
+}
+/* drawings are the same for everybody */
+svg {
+  direction: ltr;
+}
+
+/* Corners are cut, not rounded; an engine that cannot cut leaves them square. */
+.cut,
+.btn,
+.field,
+.round {
+  border-radius: 0;
+}
+@supports (corner-shape: bevel) {
+  .btn,
+  .round,
+  .field {
+    corner-shape: bevel;
+  }
+  .btn,
+  .field {
+    border-start-start-radius: 9px;
+    border-end-end-radius: 9px;
+  }
+  .btn.tall {
+    border-start-start-radius: 11px;
+    border-end-end-radius: 11px;
+  }
+  .round {
+    border-start-start-radius: 9px;
+    border-end-end-radius: 9px;
+  }
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--dim);
+  background: transparent;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+}
+.btn:hover {
+  border-color: var(--sig-2);
+  background: var(--fill);
+}
+.btn:active {
+  border-color: var(--sig-2);
+  background: var(--facet-4);
+}
+.btn.primary {
+  border: 0;
+  background: var(--facet-go);
+  color: var(--on-go);
+  font-weight: 600;
+}
+.btn.primary:hover {
+  box-shadow: 0 0 22px -2px color-mix(in srgb, var(--go) 75%, transparent);
+}
+.btn.primary:active {
+  background: var(--go-deep);
+}
+.btn.danger {
+  border-color: color-mix(in srgb, var(--danger) 62%, transparent);
+  background: var(--danger-wash);
+  color: #ffd9d4;
+}
+.btn.danger:hover {
+  border-color: var(--danger);
+  background: var(--danger-deep);
+  color: #fff;
+}
+.btn.plain {
+  border-color: transparent;
+  background: none;
+  color: var(--mute);
+}
+.btn.plain:hover {
+  color: var(--ink);
+}
+.btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.btn.tall {
+  height: 38px;
+  padding: 0 22px;
+  font-size: 14.25px;
+}
+
+/* An icon that can be pressed. */
+.round {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: var(--mute);
+  transition: background 0.15s, color 0.15s;
+}
+.round:hover,
+.round[aria-expanded='true'] {
+  background: var(--fill-high);
+  color: var(--ink);
+}
+.link {
+  color: var(--sig-2);
+}
+.link:hover {
+  color: var(--sig-3);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.field {
+  width: 100%;
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line-solid);
+  background: color-mix(in srgb, var(--facet-1) 70%, var(--void));
+  user-select: text;
+  transition: border-color 0.15s;
+}
+.field::placeholder {
+  color: var(--dim);
+}
+.field:hover {
+  border-color: var(--major);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--sig-2);
+  box-shadow: 0 0 16px -6px var(--glow);
+}
+::selection {
+  background: color-mix(in srgb, var(--sig-0) 70%, transparent);
+  color: #fff;
+}
+
+/* A plate that floats above the rest: a bright line along its upper edge. */
+.plate {
+  border: 1px solid var(--line-solid);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--facet-2) 88%, var(--void)), var(--panel) 70%);
+  box-shadow: var(--shade);
+}
+.plate::before,
+.edge::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  z-index: 1;
+  height: 1px;
+  background: linear-gradient(var(--flow), transparent 4%, var(--horizon) 46%, transparent 96%);
+  pointer-events: none;
+}
+
+/* How much of something: a flat bar with square ends. It is stretched, not widened,
+   which costs the page nothing. */
+.bar {
+  position: relative;
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  background: var(--track);
+}
+.bar.thin {
+  height: 3px;
+}
+.bar > i {
+  position: absolute;
+  inset: 0;
+  background: var(--beam);
+  transform-origin: var(--start) 50%;
+}
+.bar > .glides {
+  transition: transform 0.6s var(--spring);
+}
+.bar > .full {
+  background: linear-gradient(var(--flow), var(--danger-deep, #d93a2e), var(--danger));
+}
+.bar > .stopped {
+  background: linear-gradient(var(--flow), var(--tick), var(--major));
+}
+/* nobody knows how much: a light runs along */
+.bar.lost > i {
+  right: auto;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, var(--sig-1), var(--sig-3), transparent);
+  animation: lost 1.9s linear infinite;
+}
+@keyframes lost {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(360%);
+  }
+}
+
+/* A small plate with a sign in it. */
+.tile {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--line-solid);
+  background: linear-gradient(calc(90deg + 45deg * var(--way)), var(--facet-3), var(--facet-1) 62%, color-mix(in srgb, var(--facet-1) 50%, var(--void)));
+  color: var(--dim);
+  transition: border-color 0.25s, color 0.25s;
+}
+.tile.lit {
+  border-color: var(--sig-1);
+  color: var(--sig-3);
+}
+.tile.danger {
+  border-color: color-mix(in srgb, var(--danger) 62%, transparent);
+  background: var(--danger-wash);
+  color: var(--danger);
+}
+@supports (corner-shape: bevel) {
+  .tile {
+    corner-shape: bevel;
+    border-start-start-radius: 11px;
+    border-end-end-radius: 11px;
+  }
+}
+
+/* The band at the bottom, with the light of the horizon above it. */
+.console {
+  position: relative;
+  background:
+    radial-gradient(62% 190% at 50% 0%, var(--facet-4), color-mix(in srgb, var(--facet-2) 60%, transparent) 46%, transparent 74%),
+    linear-gradient(180deg, var(--deep), var(--void));
+}
+.console::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-solid), var(--horizon) 50%, var(--line-solid));
+}
+
+.scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  border: solid transparent;
+  border-width: 2px 3px;
+  background: var(--line-solid);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--major);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Something that is not in the language of the window, a name or a path: it goes its
+   own way but stays on the side where everything else begins. */
+[dir='auto'],
+[dir='ltr'] {
+  text-align: left;
+}
+:root[dir='rtl'] [dir='auto'],
+:root[dir='rtl'] [dir='ltr'] {
+  text-align: right;
+}
+
+/* Settings, the same in every window: what it is on one side, what it is set to on the other. */
+.set {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 8px 14px;
+}
+.set + .set {
+  background: linear-gradient(var(--flow), transparent, var(--line) 14px, var(--line) 70%, transparent) top / 100% 1px no-repeat;
+}
+.set > .label {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.set small {
+  font-size: 13px;
+  color: var(--mute);
+}
+.group {
+  margin: 24px 14px 4px;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--sig-3);
+}
+.group:first-child {
+  margin-top: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

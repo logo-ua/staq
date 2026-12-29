@@ -1,0 +1,35 @@
+import back from '@phosphor-icons/core/assets/bold/caret-left-bold.svg?raw'
+import ahead from '@phosphor-icons/core/assets/bold/caret-right-bold.svg?raw'
+import search from '@phosphor-icons/core/assets/bold/magnifying-glass-bold.svg?raw'
+import dots from '@phosphor-icons/core/assets/bold/dots-three-bold.svg?raw'
+import rows from '@phosphor-icons/core/assets/bold/rows-bold.svg?raw'
+import grid from '@phosphor-icons/core/assets/bold/squares-four-bold.svg?raw'
+import plus from '@phosphor-icons/core/assets/bold/plus-bold.svg?raw'
+import x from '@phosphor-icons/core/assets/bold/x-bold.svg?raw'
+import check from '@phosphor-icons/core/assets/bold/check-bold.svg?raw'
+import up from '@phosphor-icons/core/assets/bold/caret-up-bold.svg?raw'
+import down from '@phosphor-icons/core/assets/bold/caret-down-bold.svg?raw'
+import updown from '@phosphor-icons/core/assets/bold/caret-up-down-bold.svg?raw'
+import downloads from '@phosphor-icons/core/assets/regular/download-simple.svg?raw'
+import desktop from '@phosphor-icons/core/assets/regular/desktop.svg?raw'
+import documents from '@phosphor-icons/core/assets/regular/file-text.svg?raw'
+import pictures from '@phosphor-icons/core/assets/regular/image.svg?raw'
+import music from '@phosphor-icons/core/assets/regular/music-note.svg?raw'
+import videos from '@phosphor-icons/core/assets/regular/film-strip.svg?raw'
+import home from '@phosphor-icons/core/assets/regular/house.svg?raw'
+import onedrive from '@phosphor-icons/core/assets/regular/cloud.svg?raw'
+import folder from '@phosphor-icons/core/assets/regular/folder-simple.svg?raw'
+import bin from '@phosphor-icons/core/assets/regular/trash.svg?raw'
+import eject from '@phosphor-icons/core/assets/fill/eject-fill.svg?raw'
+import lock from '@phosphor-icons/core/assets/fill/lock-simple-fill.svg?raw'
+import cloud from '@phosphor-icons/core/assets/fill/cloud-arrow-down-fill.svg?raw'
+import eye from '@phosphor-icons/core/assets/bold/eye-bold.svg?raw'
+import eyeOff from '@phosphor-icons/core/assets/bold/eye-slash-bold.svg?raw'
+import alert from '@phosphor-icons/core/assets/bold/warning-bold.svg?raw'
+import link from '@phosphor-icons/core/assets/bold/arrow-up-right-bold.svg?raw'
+
+export const icons = {
+  back, ahead, search, dots, rows, grid, plus, x, check, up, down, updown, downloads, desktop, documents, pictures, music, videos,
+  home, onedrive, folder, bin, eject, lock, cloud, eye, eyeOff, alert, link,
+}
+export type IconName = keyof typeof icons

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "STAQ",
+  "mainBinaryName": "staq",
+  "version": "2.1.1",
+  "identifier": "app.havan",
+  "build": {
+    "frontendDist": "../ui/dist",
+    "beforeBuildCommand": {
+      "script": "npm run build",
+      "cwd": "../ui"
+    }
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "STAQ",
+        "width": 1080,
+        "height": 700,
+        "minWidth": 720,
+        "minHeight": 460,
+        "center": true,
+        "visible": false,
+        "decorations": false,
+        "shadow": true,
+        "theme": "Dark",
+        "backgroundColor": "#04050b",
+        "browserAcceleratorKeys": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: look: http://look.localhost thumb: http://thumb.localhost; media-src look: http://look.localhost; font-src 'self' look: http://look.localhost; worker-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost look: http://look.localhost"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "publisher": "Gamer Centre",
+    "copyright": "© 2026 Gamer Centre",
+    "category": "Utility",
+    "shortDescription": "File manager and archiver",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "windows/licenses.txt": "licenses.txt",
+      "windows/7z.dll": "7z.dll",
+      "windows/archive.ico": "archive.ico"
+    }
+  }
+}

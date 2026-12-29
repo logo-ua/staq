@@ -1,0 +1,26 @@
+/* Written by dash/themes.py. */
+:root {
+  --void: #04050b;
+  --deep: #070b1e;
+  --panel: #0a0e27;
+  --facet-1: #0f1435;
+  --facet-2: #141a47;
+  --facet-3: #181d57;
+  --facet-4: #1e2460;
+  --rim: #2a3270;
+  --line-solid: #343f65;
+  --tick: #2f385a;
+  --major: #6e88ab;
+  --track: #222946;
+  --dim: #7484ab;
+  --mute: #aabde2;
+  --ink: #eaf2fe;
+  --sig-0: #4551fa;
+  --sig-1: #506cfa;
+  --sig-2: #76a2fb;
+  --sig-3: #b1d1fd;
+  --horizon: #90b9ec;
+  --go: #5265fb;
+  --go-deep: #3f4ce6;
+  --on-go: #ffffff;
+}
